@@ -1,0 +1,301 @@
+@charset "utf-8";
+@use "sass:map";
+@import url("https://cdn.jsdelivr.net/npm/destyle.css@1.0.15/destyle.css");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap");
+/*
+font-family: "Noto Sans JP", sans-serif;
+*/
+
+$breakpoints: (
+  mmxxs: 'max-width: 375px',
+  mmxs: 'max-width: 480px',
+  mms: 'max-width: 568px',
+  mm: 'max-width: 820px',
+  mml: 'max-width: 1024px',
+  mmxl: 'max-width: 1180px',
+  mmxxl: 'max-width: 1366px',
+  pcs: 'max-width: 1400px',
+  pc: 'max-width: 1600px',
+  pc_hover: '(hover: hover) and (pointer: fine)'
+);
+
+@mixin media-breakpoint($breakpoint-name) {
+  // マップからブレークポイントの値を取得
+  $breakpoint-value: map.get($breakpoints, $breakpoint-name);
+
+  // 指定されたブレークポイント名が存在するかチェック
+  @if ($breakpoint-value) {
+    // 取得した値をそのままメディアクエリの条件部分として使う
+    @media only screen and (#{$breakpoint-value}) {
+      @content;
+    }
+  } @else {
+    // 存在しないブレークポイント名が指定された場合はエラー
+    @error "`#{$breakpoint-name}` というブレークポイントは `$breakpoints` マップに存在しません。";
+  }
+}
+
+body {
+  color: #fff;
+  font-family: "Noto Sans JP", sans-serif;
+
+  background-color: #1A1A1A;
+  min-height: 110svh;
+  padding: max(200px, 25svh) 0;
+
+  @include media-breakpoint(mms) {
+    padding: 50px 0;
+  }
+}
+
+$gutter_pc: 8vw;
+$gutter_sp: 6vw;
+
+.gutter--01 {
+  padding: 0 $gutter_pc;
+
+  @include media-breakpoint(mms) {
+    padding: 0 $gutter_sp;
+  }
+}
+
+h1 {
+  font-size: 60px;
+  font-weight: 800;
+  letter-spacing: 0.06rem;
+  text-align: center;
+  text-transform: uppercase;
+
+  margin: 0 0 max(80px, 8svh);
+  padding: 0 $gutter_pc;
+
+  @include media-breakpoint(mms) {
+    font-size: 48px;
+    margin: 0 0 40px;
+  }
+}
+
+section {
+  & + & {
+    margin-top: -1px;
+  }
+}
+
+/**
+ * .accordion--02
+ * アコーディオン機能。開閉ボタンをクリックでコンテンツを表示・非表示にする。 
+ */
+
+.accordion--01 {
+  $border_color: #606060;
+
+  border: 1px solid $border_color;
+  margin: 0 auto;
+  max-width: 1400px;
+
+  .accordion-header {
+    align-items: center;
+    display: flex;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.06rem;
+    line-height: 1.5;
+    text-transform: uppercase;
+
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+
+    @include media-breakpoint(mms) {
+      font-size: 18px;
+    }
+
+    &::before {
+      background-color: #fff;
+      content: "";
+      height: 100%;
+      left: 0;
+      position: absolute;
+      top: 100%;
+      width: 100%;
+      z-index: 1;
+    }
+
+    .accordion-title {
+      padding: 20px 24px;
+      position: relative;
+      width: 100%;
+
+      // マイナスマーク
+      &::before {
+        mix-blend-mode: difference;
+        background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAGpJREFUaN7t1jEOwyAQRNG/OGl8/9vayaShsWvjGOk/iYYCZrQSAiRJkiRJkv6hzhtJ8ujAVYfMbfYJWECSJEl6niS3/HRHXlJJWpKatcDSz28jp/EaWOANfPoC+M5WYAU2YO/hN18G6Xo/q1EXDmpf9C4AAAAASUVORK5CYII=);
+        background-size: 100%;
+        content: "";
+        height: 20px;
+        right: 40px;
+        position: absolute;
+        top: 50%;
+        transform: translate(50%, -50%);
+        width: 20px;
+        z-index: 1;
+      }
+
+      // プラスマーク
+      &::after {
+        mix-blend-mode: difference;
+        background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAVElEQVR4nO3PwQ2AMBDAsNt/6fLnXRQK9gJRZoBHrJs5zTIQM1AzUDNQM1AzUDNQM/DbgfVyYyA2nx/YJQvvYqBmoGagZqBmoGagZqBmoHb8AMwZLjafu31oRMreAAAAAElFTkSuQmCC);
+        background-size: 100%;
+        content: "";
+        height: 20px;
+        right: 40px;
+        position: absolute;
+        top: 50%;
+        transform: translate(50%, -50%);
+        width: 20px;
+        z-index: 1;
+      }
+    }
+
+    button {
+      height: 100%;
+      left: 0;
+      position: absolute;
+      top: 0;
+      width: 100%;
+      z-index: 1;
+    }
+  }
+
+  .accordion-contents {
+    overflow: hidden;
+
+    & > .accordion-inner {
+      border-top: 1px solid $border_color;
+      padding: 20px 24px;
+
+      h3 {
+        font-size: 20px;
+        letter-spacing: 0.06rem;
+
+        @include media-breakpoint(mms) {
+          font-size: 16px;
+        }
+
+        & + * {
+          margin-top: 12px;
+        }
+      }
+
+      p {
+        font-size: 14px;
+        letter-spacing: 0.06rem;
+        line-height: 2;
+
+        @include media-breakpoint(mms) {
+          font-size: 12px;
+        }
+      }
+    }
+  }
+
+  // コンテンツが非表示のとき
+  & {
+    .accordion-header {
+      .accordion-title {
+        &::before {
+          display: none;
+        }
+
+        &::after {
+          display: block;
+        }
+      }
+    }
+  }
+
+  // コンテンツを表示しているとき
+  &.accordion_show {
+    & > .accordion-header {
+      .accordion-title {
+        &::before {
+          display: block;
+        }
+
+        &::after {
+          display: none;
+        }
+      }
+    }
+  }
+
+  // コンテンツの開閉アニメーション中
+  & {
+    .accordion-contents {
+      transition: height 0.6s;
+    }
+  }
+
+  // ヘッダーにマウスオーバーしたとき
+  & {
+    @include media-breakpoint(pc_hover) {
+      .accordion-header {
+        &::before {
+          mix-blend-mode: difference;
+          transition: top 0.2s;
+        }
+      }
+
+      &.accordion_hover {
+        & > .accordion-header {
+          &::before {
+            top: 0;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+.accordion--01.inner_accordion {
+  $border_color: #606060;
+
+  border: none;
+  border-top: 1px dashed $border_color;
+  margin: 40px 0 0;
+
+  & + * {
+    margin-top: 0;
+  }
+
+  .accordion-header {
+    &::before {
+      display: none;
+    }
+
+    .accordion-title {
+      padding: 20px 0;
+
+      // マイナスマーク
+      &::before {
+        right: 16px;
+      }
+
+      // プラスマーク
+      &::after {
+        right: 16px;
+      }
+    }
+  }
+
+  .accordion-contents {
+    overflow: hidden;
+
+    & > .accordion-inner {
+      border: none;
+      padding: 0 0 20px;
+    }
+  }
+}
